@@ -1,25 +1,26 @@
 "use client"
 
 import { Leaf, Github, Twitter, Linkedin } from "lucide-react"
+import Link from "next/link"
 
 const footerLinks = {
   product: [
-    { name: "Features", href: "#features" },
-    { name: "How It Works", href: "#how-it-works" },
+    { name: "Features", href: "/landing#features" },
+    { name: "How It Works", href: "/landing#how-it-works" },
     { name: "Pricing", href: "#" },
-    { name: "FAQ", href: "#" },
+    { name: "FAQ", href: "/faq" },
   ],
   company: [
-    { name: "About", href: "#about" },
+    { name: "About", href: "/landing#about" },
     { name: "Blog", href: "#" },
     { name: "Careers", href: "#" },
     { name: "Contact", href: "#" },
   ],
   account: [
-    { name: "Login", href: "#" },
-    { name: "Register", href: "#" },
-    { name: "Dashboard", href: "#" },
-    { name: "Settings", href: "#" },
+    { name: "Login", href: "/login" },
+    { name: "Register", href: "/register" },
+    { name: "Dashboard", href: "/dashboard" },
+    { name: "Settings", href: "/settings" },
   ],
   legal: [
     { name: "Privacy Policy", href: "#" },
@@ -80,12 +81,12 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.product.map((link) => (
                 <li key={link.name}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -96,12 +97,12 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -112,12 +113,12 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.account.map((link) => (
                 <li key={link.name}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -128,12 +129,12 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.legal.map((link) => (
                 <li key={link.name}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

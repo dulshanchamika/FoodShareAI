@@ -24,7 +24,7 @@ export function Header() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
 
         {/* Logo */}
-        <div className="flex items-center gap-2">
+        <Link href="/landing" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
           <div className="relative">
             <div className="absolute inset-0 rounded-full bg-primary/30 blur-md" />
             <Leaf className="relative h-8 w-8 text-primary" />
@@ -32,14 +32,14 @@ export function Header() {
           <span className="text-xl font-bold tracking-tight text-foreground">
             FoodShare<span className="text-primary">AI</span>
           </span>
-        </div>
+        </Link>
 
         {/* Links */}
         <div className="hidden md:flex md:items-center md:gap-8">
-          <a href="#features" className="text-sm font-medium text-muted-foreground hover:text-foreground">Features</a>
-          <a href="#how-it-works" className="text-sm font-medium text-muted-foreground hover:text-foreground">How It Works</a>
-          <a href="#stats" className="text-sm font-medium text-muted-foreground hover:text-foreground">Impact</a>
-          <a href="#about" className="text-sm font-medium text-muted-foreground hover:text-foreground">About</a>
+          <Link href="/landing#features" className="text-sm font-medium text-muted-foreground hover:text-foreground">Features</Link>
+          <Link href="/landing#how-it-works" className="text-sm font-medium text-muted-foreground hover:text-foreground">How It Works</Link>
+          <Link href="/landing#stats" className="text-sm font-medium text-muted-foreground hover:text-foreground">Impact</Link>
+          <Link href="/landing#about" className="text-sm font-medium text-muted-foreground hover:text-foreground">About</Link>
         </div>
 
         {/* Auth Buttons */}
@@ -71,10 +71,10 @@ export function Header() {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-border/40 bg-background/95 backdrop-blur-xl">
           <div className="flex flex-col gap-4 px-6 py-6">
-            <a href="#features" className="text-sm text-muted-foreground hover:text-foreground">Features</a>
-            <a href="#how-it-works" className="text-sm text-muted-foreground hover:text-foreground">How It Works</a>
-            <a href="#stats" className="text-sm text-muted-foreground hover:text-foreground">Impact</a>
-            <a href="#about" className="text-sm text-muted-foreground hover:text-foreground">About</a>
+            <Link href="/landing#features" className="text-sm text-muted-foreground hover:text-foreground">Features</Link>
+            <Link href="/landing#how-it-works" className="text-sm text-muted-foreground hover:text-foreground">How It Works</Link>
+            <Link href="/landing#stats" className="text-sm text-muted-foreground hover:text-foreground">Impact</Link>
+            <Link href="/landing#about" className="text-sm text-muted-foreground hover:text-foreground">About</Link>
 
             <div className="flex flex-col gap-3 pt-4 border-t border-border/40">
               <Link href={isLoggedIn ? "/dashboard" : "/login"}>

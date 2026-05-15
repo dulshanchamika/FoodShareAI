@@ -61,13 +61,15 @@ export function CTASection() {
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
-                <Button 
-                  size="lg" 
-                  variant="outline" 
-                  className="border-border/60 bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted/50 px-10 py-6 text-lg"
-                >
-                  Learn More
-                </Button>
+                <Link href="/faq">
+                  <Button 
+                    size="lg" 
+                    variant="outline" 
+                    className="border-border/60 bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted/50 px-10 py-6 text-lg"
+                  >
+                    Learn More
+                  </Button>
+                </Link>
               </div>
 
               {/* Trust badges */}

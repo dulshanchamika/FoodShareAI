@@ -27,8 +27,9 @@ const navigation = [
   { name: "Schedule", href: "/schedule", icon: Calendar },
   { name: "Notifications", href: "/notifications", icon: Bell },
   { name: "Settings", href: "/settings", icon: Settings },
-  { name: "Help & Support", href: "/help", icon: HelpCircle },
+  { name: "Help & Support", href: "/faq", icon: HelpCircle },
 ]
+
 
 interface SidebarProps {
   collapsed: boolean
