@@ -27,6 +27,8 @@ import {
 export function ProfileContent() {
   const [isEditing, setIsEditing] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [avatarFile, setAvatarFile] = useState<File | null>(null)
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null)
   const [userData, setUserData] = useState({
     name: "",
     email: "",
@@ -38,6 +40,7 @@ export function ProfileContent() {
     totalDonations: 0,
     foodSaved: "0 kg",
     rank: 0,
+    avatar: "",
     createdAt: "",
   })
 
@@ -48,16 +51,23 @@ export function ProfileContent() {
     const fetchProfile = async () => {
       try {
         const token = localStorage.getItem("token")
-        const res = await fetch(`${API_URL}/auth/me`, {
+        const res = await fetch(`${API_URL}/users/profile`, {
           headers: { Authorization: `Bearer ${token}` },
         })
 
         if (res.ok) {
           const data = await res.json()
-          // Merge fetched data with defaults
+          // Merge fetched data with defaults to prevent undefined values
           setUserData((prev) => ({
             ...prev,
             ...data,
+            name: data.name || "",
+            email: data.email || "",
+            phone: data.phone || "",
+            department: data.department || "",
+            location: data.location || "",
+            bio: data.bio || "",
+            avatar: data.avatar || "",
             // Fallbacks for stats if not in DB yet
             rank: data.rank || "N/A",
             foodSaved: data.foodSaved || "0 kg",
@@ -78,32 +88,54 @@ export function ProfileContent() {
     setLoading(true)
     try {
       const token = localStorage.getItem("token")
+      const formData = new FormData()
+      formData.append("name", userData.name)
+      formData.append("phone", userData.phone)
+      formData.append("department", userData.department)
+      formData.append("location", userData.location)
+      formData.append("bio", userData.bio)
+      
+      if (avatarFile) {
+        formData.append("avatar", avatarFile)
+      }
+
       const res = await fetch(`${API_URL}/users/profile`, {
         method: "PUT",
         headers: {
-          "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({
-          name: userData.name,
-          phone: userData.phone,
-          department: userData.department,
-          location: userData.location,
-          bio: userData.bio,
-        }),
+        body: formData,
       })
 
       if (res.ok) {
         const updatedUser = await res.json()
         setUserData(updatedUser)
+        setAvatarFile(null)
+        setAvatarPreview(null)
         // Also update localStorage so Navbar reflects change
         localStorage.setItem("user", JSON.stringify(updatedUser))
+        
+        // Trigger custom event so Navbar updates immediately
+        window.dispatchEvent(new Event("userProfileUpdate"))
+        
         setIsEditing(false)
       }
     } catch (err) {
       console.error("Update failed:", err)
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      setAvatarFile(file)
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setAvatarPreview(reader.result as string)
+      }
+      reader.readAsDataURL(file)
     }
   }
 
@@ -144,14 +176,16 @@ export function ProfileContent() {
             <div className="flex flex-col items-center text-center">
               <div className="relative mb-4">
                 <Avatar className="h-24 w-24 border-2 border-primary/20">
+                  <AvatarImage src={avatarPreview || userData.avatar || undefined} alt={userData.name} />
                   <AvatarFallback className="bg-primary/10 text-primary text-2xl font-bold">
                     {userData.name?.[0]?.toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 {isEditing && (
-                  <button className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90">
+                  <label className="absolute bottom-0 right-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90">
                     <Camera className="h-4 w-4" />
-                  </button>
+                    <input type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
+                  </label>
                 )}
               </div>
               <h2 className="text-xl font-semibold text-card-foreground">{userData.name}</h2>
@@ -199,7 +233,7 @@ export function ProfileContent() {
                   <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     className="pl-10 bg-secondary/50 border-border"
-                    value={userData.name}
+                    value={userData.name || ""}
                     onChange={(e) => setUserData({ ...userData, name: e.target.value })}
                     disabled={!isEditing}
                   />
@@ -209,7 +243,7 @@ export function ProfileContent() {
                 <Label>Email (Read-only)</Label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input className="pl-10 bg-muted/50 border-border" value={userData.email} disabled />
+                  <Input className="pl-10 bg-muted/50 border-border" value={userData.email || ""} disabled />
                 </div>
               </div>
             </div>
@@ -221,7 +255,7 @@ export function ProfileContent() {
                   <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     className="pl-10 bg-secondary/50 border-border"
-                    value={userData.phone}
+                    value={userData.phone || ""}
                     onChange={(e) => setUserData({ ...userData, phone: e.target.value })}
                     disabled={!isEditing}
                   />
@@ -233,7 +267,7 @@ export function ProfileContent() {
                   <Building2 className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     className="pl-10 bg-secondary/50 border-border"
-                    value={userData.department}
+                    value={userData.department || ""}
                     onChange={(e) => setUserData({ ...userData, department: e.target.value })}
                     disabled={!isEditing}
                   />
@@ -247,7 +281,7 @@ export function ProfileContent() {
                 <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   className="pl-10 bg-secondary/50 border-border"
-                  value={userData.location}
+                  value={userData.location || ""}
                   onChange={(e) => setUserData({ ...userData, location: e.target.value })}
                   disabled={!isEditing}
                 />
@@ -258,7 +292,7 @@ export function ProfileContent() {
               <Label>Bio</Label>
               <Textarea
                 className="bg-secondary/50 border-border min-h-[100px]"
-                value={userData.bio}
+                value={userData.bio || ""}
                 onChange={(e) => setUserData({ ...userData, bio: e.target.value })}
                 disabled={!isEditing}
               />

@@ -19,7 +19,7 @@ import { Badge } from "@/components/ui/badge"
 
 export function Navbar() {
   const router = useRouter()
-  const [user, setUser] = useState<{ name: string; email: string; role: string } | null>(null)
+  const [user, setUser] = useState<{ name: string; email: string; role: string; avatar?: string } | null>(null)
 
   const [unreadCount, setUnreadCount] = useState(0)
 
@@ -27,14 +27,23 @@ export function Navbar() {
 
   useEffect(() => {
     // 1. Sync User Session
-    const storedUser = localStorage.getItem("user")
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser))
-      } catch (err) {
-        console.error("Session error:", err)
+    const syncUser = () => {
+      const storedUser = localStorage.getItem("user")
+      if (storedUser) {
+        try {
+          setUser(JSON.parse(storedUser))
+        } catch (err) {
+          console.error("Session error:", err)
+        }
       }
     }
+
+    syncUser()
+
+    // Listen for storage changes (for same-page updates or other tabs)
+    window.addEventListener("storage", syncUser)
+    // Custom event for same-page updates if needed
+    window.addEventListener("userProfileUpdate", syncUser)
 
     // 2. Fetch Real-time Notification Count
     const fetchUnreadCount = async () => {
@@ -121,6 +130,7 @@ export function Navbar() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-9 w-9 rounded-full ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <Avatar className="h-9 w-9 border border-border">
+                <AvatarImage src={user?.avatar} alt={user?.name} />
                 <AvatarFallback className="bg-primary/10 text-primary font-medium">
                   {user?.name?.[0]?.toUpperCase() || <User className="h-4 w-4" />}
                 </AvatarFallback>

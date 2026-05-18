@@ -17,6 +17,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'FoodCycle - AI Food Waste Management',
   description: 'AI-powered platform to reduce food waste by connecting donors with NGOs',
+  icons: {
+    icon: '/placeholder-logo.svg',
+  },
 }
 
 export default function RootLayout({

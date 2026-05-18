@@ -47,8 +47,14 @@ router.post("/login", async (req, res) => {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
+    if (!process.env.JWT_SECRET) {
+      console.error("JWT_SECRET is not defined in environment variables");
+      return res.status(500).json({ message: "Internal server error: JWT secret missing" });
+    }
+
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
+    console.log("LOGIN SUCCESS: User", email, "logged in");
     // Send the ROLE so the frontend knows which Dashboard to show
     res.json({
       token,
@@ -62,6 +68,7 @@ router.post("/login", async (req, res) => {
       }
     });
   } catch (err) {
+    console.error("LOGIN ERROR:", err);
     res.status(500).json({ message: "Server error" });
   }
 });

@@ -76,6 +76,38 @@ const faqs = [
       },
     ],
   },
+  {
+    category: "Troubleshooting & Tech",
+    icon: Shield,
+    questions: [
+      {
+        q: "Why is the backend not connecting?",
+        a: "Ensure your MongoDB IP whitelist includes your current IP address. If using Windows, try using the direct shard connection string instead of the SRV record to resolve DNS issues. Check your .env for a valid MONGO_URI.",
+      },
+      {
+        q: "How do I fix profile update or photo upload errors?",
+        a: "Verify that your Cloudinary credentials (Cloud Name, API Key, API Secret) are correctly set in the .env file. The system requires valid credentials to process image transformations. If photo upload fails, text-only updates may still proceed if configured.",
+      },
+      {
+        q: "What should I do about 'favicon.ico' errors in the console?",
+        a: "The project uses an SVG-based favicon. This warning is common in development; we have mapped the icon to placeholder-logo.svg in the layout.tsx file to resolve this for browsers.",
+      },
+    ],
+  },
+  {
+    category: "Contribution & Support",
+    icon: MessageCircle,
+    questions: [
+      {
+        q: "How can I contribute to this project?",
+        a: "We welcome contributions! Check our CONTRIBUTING.md file on GitHub. You can help by improving the AI matching algorithm, enhancing the UI, or reporting bugs in the issues tracker.",
+      },
+      {
+        q: "I need technical support, who do I contact?",
+        a: "For immediate issues, you can reach out via the 'Help' section in your dashboard or email us at support@foodshareai.com. We also have a community Discord for developers.",
+      },
+    ],
+  },
 ]
 
 export function FAQContent() {
